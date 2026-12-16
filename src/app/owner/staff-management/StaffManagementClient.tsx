@@ -1,0 +1,148 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+interface Staff {
+  id: number;
+  name: string;
+  active: boolean;
+}
+
+export default function StaffManagementClient() {
+  const [staff, setStaff] = useState<Staff[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [newName, setNewName] = useState("");
+  const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editingName, setEditingName] = useState("");
+
+  function load() {
+    fetch("/api/staff?all=true")
+      .then((r) => r.json())
+      .then(setStaff)
+      .finally(() => setLoading(false));
+  }
+
+  useEffect(load, []);
+
+  async function handleAdd(event: React.FormEvent) {
+    event.preventDefault();
+    setMessage(null);
+    const response = await fetch("/api/staff", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: newName }),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      setMessage({ type: "error", text: data.error ?? "Could not add staff member." });
+      return;
+    }
+    setNewName("");
+    setMessage({ type: "success", text: `${data.name} added.` });
+    load();
+  }
+
+  async function toggleActive(member: Staff) {
+    await fetch(`/api/staff/${member.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ active: !member.active }),
+    });
+    load();
+  }
+
+  function startRename(member: Staff) {
+    setEditingId(member.id);
+    setEditingName(member.name);
+  }
+
+  async function saveRename(id: number) {
+    setMessage(null);
+    const response = await fetch(`/api/staff/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: editingName }),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      setMessage({ type: "error", text: data.error ?? "Could not rename staff member." });
+      return;
+    }
+    setEditingId(null);
+    load();
+  }
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-2xl font-bold text-zinc-900">Staff</h1>
+        <p className="mt-1 text-sm text-zinc-600">
+          Add new staff members, rename existing ones, or deactivate staff who no longer log activities.
+        </p>
+      </div>
+
+      <form onSubmit={handleAdd} className="flex gap-3 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+        <input
+          type="text"
+          required
+          value={newName}
+          onChange={(e) => setNewName(e.target.value)}
+          placeholder="New staff member name"
+          className="flex-1 rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+        />
+        <button type="submit" className="rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white hover:bg-emerald-700">
+          Add
+        </button>
+      </form>
+
+      {message && (
+        <p className={message.type === "success" ? "text-sm text-emerald-600" : "text-sm text-red-600"}>{message.text}</p>
+      )}
+
+      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+        {loading ? (
+          <p className="text-zinc-500">Loading…</p>
+        ) : (
+          <ul className="divide-y divide-zinc-100">
+            {staff.map((member) => (
+              <li key={member.id} className="flex items-center justify-between py-3">
+                {editingId === member.id ? (
+                  <div className="flex flex-1 items-center gap-2">
+                    <input
+                      type="text"
+                      value={editingName}
+                      onChange={(e) => setEditingName(e.target.value)}
+                      className="flex-1 rounded-lg border border-zinc-300 px-3 py-1.5 focus:border-emerald-500 focus:outline-none"
+                    />
+                    <button onClick={() => saveRename(member.id)} className="text-sm font-medium text-emerald-600 hover:underline">
+                      Save
+                    </button>
+                    <button onClick={() => setEditingId(null)} className="text-sm text-zinc-500 hover:underline">
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <span className={member.active ? "text-zinc-900" : "text-zinc-400 line-through"}>{member.name}</span>
+                    <div className="flex items-center gap-3">
+                      <button onClick={() => startRename(member)} className="text-xs font-medium text-emerald-600 hover:underline">
+                        Rename
+                      </button>
+                      <button
+                        onClick={() => toggleActive(member)}
+                        className={`text-xs font-medium hover:underline ${member.active ? "text-red-600" : "text-emerald-600"}`}
+                      >
+                        {member.active ? "Deactivate" : "Reactivate"}
+                      </button>
+                    </div>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}

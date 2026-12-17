@@ -269,7 +269,7 @@ function StatCard({
   const colors = STAT_TONES[tone];
   return (
     <div className="card-surface flex items-start gap-4">
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${colors.icon}`}>
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${colors.icon}`}>
         <Icon size={20} />
       </span>
       <div>

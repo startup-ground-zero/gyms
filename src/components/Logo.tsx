@@ -7,7 +7,7 @@ export default function Logo({ dark = false, size = "md" }: { dark?: boolean; si
   return (
     <div className="flex items-center gap-3">
       <div
-        className={`flex ${dims} shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 shadow-lg shadow-amber-500/30`}
+        className={`flex ${dims} shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 shadow-lg shadow-amber-500/30`}
       >
         <Dumbbell size={iconSize} strokeWidth={2.25} className="text-zinc-950" />
       </div>

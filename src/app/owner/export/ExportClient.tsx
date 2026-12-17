@@ -68,7 +68,7 @@ export default function ExportClient() {
           </a>
           <a
             href={`/api/export/activity-logs?${buildQuery()}`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 font-semibold text-white shadow-lg shadow-zinc-900/20 transition hover:bg-zinc-800"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 font-semibold text-white shadow-lg shadow-zinc-900/20 transition hover:bg-zinc-800"
           >
             <Download size={16} />
             Activity logs (CSV)

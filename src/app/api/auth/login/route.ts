@@ -4,6 +4,12 @@ import { cookies } from "next/headers";
 import { ADMIN_NAMES, OWNER_NAMES } from "@/lib/constants";
 import { createSessionToken, SESSION_COOKIE_NAME, SESSION_MAX_AGE } from "@/lib/session";
 
+// Each owner/admin has their own password, stored as a bcrypt hash in an env variable
+// named `<NAME>_PASSWORD_HASH`, e.g. STELLA_PASSWORD_HASH, GIANNIS_PASSWORD_HASH, KK_PASSWORD_HASH.
+function passwordHashEnvVar(name: string) {
+  return `${name.toUpperCase()}_PASSWORD_HASH`;
+}
+
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
   const name = typeof body?.name === "string" ? body.name : "";
@@ -16,7 +22,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unknown name selected." }, { status: 400 });
   }
 
-  const hash = isOwner ? process.env.OWNER_PASSWORD_HASH : process.env.ADMIN_PASSWORD_HASH;
+  const hash = process.env[passwordHashEnvVar(name)];
   if (!hash) {
     return NextResponse.json(
       { error: "Server is missing password configuration." },
@@ -41,3 +47,4 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json({ ok: true, role: isOwner ? "owner" : "admin", name });
 }
+

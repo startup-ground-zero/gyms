@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Wallet } from "lucide-react";
 import { SUGGESTED_COST_CATEGORIES, SUGGESTED_INCOME_CATEGORIES } from "@/lib/constants";
 
 interface Gym {
@@ -133,11 +134,14 @@ export default function FinanceClient() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-zinc-900">Income &amp; costs</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-zinc-900">
+          <Wallet className="text-amber-500" size={22} />
+          Income &amp; costs
+        </h1>
         <p className="mt-1 text-sm text-zinc-600">Record what each income is from, and what each cost is for.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <form onSubmit={handleSubmit} className="card-surface space-y-4">
         <div className="flex items-center gap-2">
           {(["INCOME", "COST"] as const).map((t) => (
             <button
@@ -160,12 +164,12 @@ export default function FinanceClient() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Gym</label>
+            <label className="label-text">Gym</label>
             <select
               required
               value={form.gymId}
               onChange={(e) => setForm((f) => ({ ...f, gymId: e.target.value }))}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+              className="field"
             >
               <option value="" disabled>
                 Choose gym
@@ -179,7 +183,7 @@ export default function FinanceClient() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">
+            <label className="label-text">
               {form.type === "INCOME" ? "What is this income from?" : "What is this cost for?"}
             </label>
             <input
@@ -188,7 +192,7 @@ export default function FinanceClient() {
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
               placeholder={form.type === "INCOME" ? "e.g. Memberships" : "e.g. Rent"}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+              className="field"
             />
             <datalist id="category-suggestions">
               {categorySuggestions.map((c) => (
@@ -198,7 +202,7 @@ export default function FinanceClient() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Amount (€)</label>
+            <label className="label-text">Amount (€)</label>
             <input
               type="number"
               min={0.01}
@@ -206,28 +210,28 @@ export default function FinanceClient() {
               required
               value={form.amount}
               onChange={(e) => setForm((f) => ({ ...f, amount: e.target.value }))}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+              className="field"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Date</label>
+            <label className="label-text">Date</label>
             <input
               type="date"
               required
               value={form.date}
               onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+              className="field"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-zinc-700">Note (optional)</label>
+            <label className="label-text">Note (optional)</label>
             <input
               type="text"
               value={form.note}
               onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+              className="field"
             />
           </div>
         </div>
@@ -237,29 +241,21 @@ export default function FinanceClient() {
         )}
 
         <div className="flex gap-3">
-          <button
-            type="submit"
-            disabled={submitting}
-            className="rounded-lg bg-emerald-600 px-4 py-2.5 font-medium text-white transition hover:bg-emerald-700 disabled:opacity-50"
-          >
+          <button type="submit" disabled={submitting} className="btn-gold">
             {submitting ? "Saving…" : editingId ? "Update entry" : "Add entry"}
           </button>
           {editingId && (
-            <button type="button" onClick={cancelEdit} className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium text-zinc-700 hover:bg-zinc-100">
+            <button type="button" onClick={cancelEdit} className="btn-outline">
               Cancel
             </button>
           )}
         </div>
       </form>
 
-      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <div className="card-surface">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-zinc-900">Recent entries</h2>
-          <select
-            value={gymFilter}
-            onChange={(e) => setGymFilter(e.target.value)}
-            className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm focus:border-emerald-500 focus:outline-none"
-          >
+          <select value={gymFilter} onChange={(e) => setGymFilter(e.target.value)} className="field w-auto py-1.5 text-sm">
             <option value="all">Both gyms</option>
             {gyms.map((g) => (
               <option key={g.id} value={g.id}>
@@ -293,15 +289,19 @@ export default function FinanceClient() {
                     <td className="py-2 pr-3 whitespace-nowrap">{t.date.slice(0, 10)}</td>
                     <td className="py-2 pr-3 whitespace-nowrap">{t.gym.name}</td>
                     <td className="py-2 pr-3">
-                      <span className={t.type === "INCOME" ? "text-emerald-600" : "text-red-600"}>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                          t.type === "INCOME" ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"
+                        }`}
+                      >
                         {t.type === "INCOME" ? "Income" : "Cost"}
                       </span>
                     </td>
                     <td className="py-2 pr-3">{t.category}</td>
-                    <td className="py-2 pr-3 whitespace-nowrap">{formatEuro(t.amount)}</td>
+                    <td className="py-2 pr-3 font-medium whitespace-nowrap">{formatEuro(t.amount)}</td>
                     <td className="py-2 pr-3 whitespace-nowrap">{t.enteredBy}</td>
                     <td className="py-2 pr-3 whitespace-nowrap">
-                      <button onClick={() => startEdit(t)} className="mr-2 text-xs font-medium text-emerald-600 hover:underline">
+                      <button onClick={() => startEdit(t)} className="mr-2 text-xs font-medium text-amber-600 hover:underline">
                         Edit
                       </button>
                       <button onClick={() => handleDelete(t.id)} className="text-xs font-medium text-red-600 hover:underline">

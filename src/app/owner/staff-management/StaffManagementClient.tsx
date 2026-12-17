@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { UserRound, Users } from "lucide-react";
 
 interface Staff {
   id: number;
@@ -76,22 +77,25 @@ export default function StaffManagementClient() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-zinc-900">Staff</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-zinc-900">
+          <Users className="text-amber-500" size={22} />
+          Staff
+        </h1>
         <p className="mt-1 text-sm text-zinc-600">
           Add new staff members, rename existing ones, or deactivate staff who no longer log activities.
         </p>
       </div>
 
-      <form onSubmit={handleAdd} className="flex gap-3 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <form onSubmit={handleAdd} className="card-surface flex gap-3">
         <input
           type="text"
           required
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
           placeholder="New staff member name"
-          className="flex-1 rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+          className="field flex-1"
         />
-        <button type="submit" className="rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white hover:bg-emerald-700">
+        <button type="submit" className="btn-gold">
           Add
         </button>
       </form>
@@ -100,7 +104,7 @@ export default function StaffManagementClient() {
         <p className={message.type === "success" ? "text-sm text-emerald-600" : "text-sm text-red-600"}>{message.text}</p>
       )}
 
-      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <div className="card-surface">
         {loading ? (
           <p className="text-zinc-500">Loading…</p>
         ) : (
@@ -113,9 +117,9 @@ export default function StaffManagementClient() {
                       type="text"
                       value={editingName}
                       onChange={(e) => setEditingName(e.target.value)}
-                      className="flex-1 rounded-lg border border-zinc-300 px-3 py-1.5 focus:border-emerald-500 focus:outline-none"
+                      className="field flex-1 py-1.5"
                     />
-                    <button onClick={() => saveRename(member.id)} className="text-sm font-medium text-emerald-600 hover:underline">
+                    <button onClick={() => saveRename(member.id)} className="text-sm font-medium text-amber-600 hover:underline">
                       Save
                     </button>
                     <button onClick={() => setEditingId(null)} className="text-sm text-zinc-500 hover:underline">
@@ -124,9 +128,20 @@ export default function StaffManagementClient() {
                   </div>
                 ) : (
                   <>
-                    <span className={member.active ? "text-zinc-900" : "text-zinc-400 line-through"}>{member.name}</span>
+                    <span className="flex items-center gap-2">
+                      <span
+                        className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                          member.active ? "bg-amber-100 text-amber-600" : "bg-zinc-100 text-zinc-400"
+                        }`}
+                      >
+                        <UserRound size={15} />
+                      </span>
+                      <span className={member.active ? "font-medium text-zinc-900" : "text-zinc-400 line-through"}>
+                        {member.name}
+                      </span>
+                    </span>
                     <div className="flex items-center gap-3">
-                      <button onClick={() => startRename(member)} className="text-xs font-medium text-emerald-600 hover:underline">
+                      <button onClick={() => startRename(member)} className="text-xs font-medium text-amber-600 hover:underline">
                         Rename
                       </button>
                       <button

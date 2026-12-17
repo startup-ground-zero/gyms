@@ -7,7 +7,7 @@ export default async function StaffManagementPage() {
   if (!session) return null;
 
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50">
+    <div className="flex flex-1 flex-col bg-gradient-to-b from-zinc-100 to-zinc-50">
       <OwnerNav session={session} active="/owner/staff-management" />
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
         <StaffManagementClient />

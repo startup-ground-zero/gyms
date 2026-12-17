@@ -14,6 +14,17 @@ import {
   Pie,
   Cell,
 } from "recharts";
+import {
+  Activity,
+  BarChart3,
+  ChevronLeft,
+  ChevronRight,
+  PieChart as PieChartIcon,
+  Scale,
+  TrendingDown,
+  TrendingUp,
+  Trophy,
+} from "lucide-react";
 
 interface Gym {
   id: number;
@@ -112,14 +123,16 @@ export default function DashboardClient() {
         <p className="mt-1 text-sm text-zinc-600">Income, costs and staff activity across the selected period.</p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
+      <div className="card-surface flex flex-wrap items-center gap-3 !p-4">
         <div className="flex overflow-hidden rounded-lg border border-zinc-300">
           {PERIODS.map((p) => (
             <button
               key={p.value}
               onClick={() => setPeriod(p.value)}
               className={`px-3 py-1.5 text-sm font-medium transition ${
-                period === p.value ? "bg-emerald-600 text-white" : "bg-white text-zinc-600 hover:bg-zinc-100"
+                period === p.value
+                  ? "bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950"
+                  : "bg-white text-zinc-600 hover:bg-zinc-100"
               }`}
             >
               {p.label}
@@ -130,18 +143,18 @@ export default function DashboardClient() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => shiftPeriod(-1)}
-            className="rounded-lg border border-zinc-300 px-2.5 py-1.5 text-sm hover:bg-zinc-100"
+            className="rounded-lg border border-zinc-300 p-1.5 hover:bg-zinc-100"
             aria-label="Previous period"
           >
-            ←
+            <ChevronLeft size={16} />
           </button>
           <span className="min-w-[200px] text-center text-sm font-medium text-zinc-700">{periodLabel || "…"}</span>
           <button
             onClick={() => shiftPeriod(1)}
-            className="rounded-lg border border-zinc-300 px-2.5 py-1.5 text-sm hover:bg-zinc-100"
+            className="rounded-lg border border-zinc-300 p-1.5 hover:bg-zinc-100"
             aria-label="Next period"
           >
-            →
+            <ChevronRight size={16} />
           </button>
           <button
             onClick={() => setReferenceDate(new Date())}
@@ -154,7 +167,7 @@ export default function DashboardClient() {
         <select
           value={gymId}
           onChange={(e) => setGymId(e.target.value)}
-          className="ml-auto rounded-lg border border-zinc-300 px-3 py-1.5 text-sm focus:border-emerald-500 focus:outline-none"
+          className="field ml-auto w-auto py-1.5 text-sm"
         >
           <option value="all">Both gyms</option>
           {gyms.map((g) => (
@@ -171,16 +184,17 @@ export default function DashboardClient() {
       {stats && (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <StatCard label="Income" value={formatEuro(stats.summary.income)} tone="emerald" />
-            <StatCard label="Costs" value={formatEuro(stats.summary.cost)} tone="red" />
+            <StatCard label="Income" value={formatEuro(stats.summary.income)} tone="emerald" icon={TrendingUp} />
+            <StatCard label="Costs" value={formatEuro(stats.summary.cost)} tone="red" icon={TrendingDown} />
             <StatCard
               label="Profit"
               value={formatEuro(stats.summary.profit)}
-              tone={stats.summary.profit >= 0 ? "emerald" : "red"}
+              tone={stats.summary.profit >= 0 ? "gold" : "red"}
+              icon={Trophy}
             />
           </div>
 
-          <ChartCard title="Income vs costs over time">
+          <ChartCard title="Income vs costs over time" icon={BarChart3}>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={stats.trend}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -195,15 +209,15 @@ export default function DashboardClient() {
           </ChartCard>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <ChartCard title="Income by source">
+            <ChartCard title="Income by source" icon={PieChartIcon}>
               <BreakdownPie data={stats.incomeByCategory} dataKey="amount" nameKey="category" />
             </ChartCard>
-            <ChartCard title="Costs by category">
+            <ChartCard title="Costs by category" icon={PieChartIcon}>
               <BreakdownPie data={stats.costByCategory} dataKey="amount" nameKey="category" />
             </ChartCard>
           </div>
 
-          <ChartCard title="Staff activity (sessions logged)">
+          <ChartCard title="Staff activity (sessions logged)" icon={Activity}>
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={stats.activityByType}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -215,7 +229,7 @@ export default function DashboardClient() {
             </ResponsiveContainer>
           </ChartCard>
 
-          <ChartCard title="Gym comparison (this period)">
+          <ChartCard title="Gym comparison (this period)" icon={Scale}>
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={stats.gymComparison}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -235,19 +249,52 @@ export default function DashboardClient() {
   );
 }
 
-function StatCard({ label, value, tone }: { label: string; value: string; tone: "emerald" | "red" }) {
+const STAT_TONES = {
+  emerald: { icon: "bg-emerald-100 text-emerald-600", text: "text-emerald-600" },
+  red: { icon: "bg-red-100 text-red-600", text: "text-red-600" },
+  gold: { icon: "bg-amber-100 text-amber-600", text: "text-amber-600" },
+};
+
+function StatCard({
+  label,
+  value,
+  tone,
+  icon: Icon,
+}: {
+  label: string;
+  value: string;
+  tone: keyof typeof STAT_TONES;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+}) {
+  const colors = STAT_TONES[tone];
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
-      <p className="text-sm font-medium text-zinc-500">{label}</p>
-      <p className={`mt-1 text-2xl font-bold ${tone === "emerald" ? "text-emerald-600" : "text-red-600"}`}>{value}</p>
+    <div className="card-surface flex items-start gap-4">
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${colors.icon}`}>
+        <Icon size={20} />
+      </span>
+      <div>
+        <p className="text-sm font-medium text-zinc-500">{label}</p>
+        <p className={`mt-0.5 text-2xl font-bold ${colors.text}`}>{value}</p>
+      </div>
     </div>
   );
 }
 
-function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
+function ChartCard({
+  title,
+  icon: Icon,
+  children,
+}: {
+  title: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
-      <h2 className="text-sm font-semibold text-zinc-700">{title}</h2>
+    <div className="card-surface">
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-700">
+        <Icon size={16} className="text-amber-500" />
+        {title}
+      </h2>
       <div className="mt-3">{children}</div>
     </div>
   );

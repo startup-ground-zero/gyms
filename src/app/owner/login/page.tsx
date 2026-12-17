@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft, Lock, XCircle } from "lucide-react";
 import { ADMIN_NAMES, OWNER_NAMES } from "@/lib/constants";
+import Logo from "@/components/Logo";
 
 const ALL_NAMES = [...OWNER_NAMES, ...ADMIN_NAMES];
 
@@ -39,24 +41,28 @@ export default function OwnerLoginPage() {
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 px-6 py-12">
+    <div className="premium-backdrop flex flex-1 flex-col items-center justify-center px-6 py-12">
       <div className="w-full max-w-sm">
-        <Link href="/" className="text-sm text-zinc-500 hover:text-zinc-700">
-          ← Back to home
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition hover:text-white">
+          <ArrowLeft size={15} /> Back to home
         </Link>
 
-        <h1 className="mt-3 text-2xl font-bold text-zinc-900">Owner / Admin sign in</h1>
-        <p className="mt-1 text-sm text-zinc-600">Income, costs and statistics are password-protected.</p>
+        <div className="mt-6 flex justify-center">
+          <Logo dark />
+        </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+        <div className="mt-6 text-center">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 shadow-lg shadow-amber-500/30">
+            <Lock size={22} className="text-zinc-950" strokeWidth={2.25} />
+          </span>
+          <h1 className="mt-3 text-2xl font-bold text-white">Owner / Admin sign in</h1>
+          <p className="mt-1 text-sm text-zinc-400">Income, costs and statistics are password-protected.</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="card-surface mt-8 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Who are you?</label>
-            <select
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
-            >
+            <label className="label-text">Who are you?</label>
+            <select required value={name} onChange={(e) => setName(e.target.value)} className="field">
               <option value="" disabled>
                 Choose your name
               </option>
@@ -69,23 +75,23 @@ export default function OwnerLoginPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Password</label>
+            <label className="label-text">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+              className="field"
             />
           </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && (
+            <p className="flex items-center gap-1.5 text-sm text-red-600">
+              <XCircle size={16} /> {error}
+            </p>
+          )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 font-medium text-white transition hover:bg-emerald-700 disabled:opacity-50"
-          >
+          <button type="submit" disabled={submitting} className="btn-gold w-full">
             {submitting ? "Signing in…" : "Sign in"}
           </button>
         </form>

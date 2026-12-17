@@ -7,7 +7,7 @@ export default async function OwnerDashboardPage() {
   if (!session) return null; // proxy redirects before this can render
 
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50">
+    <div className="flex flex-1 flex-col bg-gradient-to-b from-zinc-100 to-zinc-50">
       <OwnerNav session={session} active="/owner" />
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
         <DashboardClient />

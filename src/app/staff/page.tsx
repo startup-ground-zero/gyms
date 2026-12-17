@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowLeft, CheckCircle2, Dumbbell, XCircle } from "lucide-react";
 import { ACTIVITY_TYPES } from "@/lib/constants";
+import Logo from "@/components/Logo";
 
 interface Gym {
   id: number;
@@ -72,27 +74,33 @@ export default function StaffPage() {
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center bg-zinc-50 px-6 py-12">
+    <div className="premium-backdrop flex flex-1 flex-col items-center px-6 py-12">
       <div className="w-full max-w-md">
-        <Link href="/" className="text-sm text-zinc-500 hover:text-zinc-700">
-          ← Back to home
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition hover:text-white">
+          <ArrowLeft size={15} /> Back to home
         </Link>
 
-        <h1 className="mt-3 text-2xl font-bold text-zinc-900">Log an activity</h1>
-        <p className="mt-1 text-sm text-zinc-600">No password needed — just choose your name and fill in today&apos;s record.</p>
+        <div className="mt-6 flex justify-center">
+          <Logo dark />
+        </div>
+
+        <div className="mt-6 text-center">
+          <h1 className="flex items-center justify-center gap-2 text-2xl font-bold text-white">
+            <Dumbbell className="text-emerald-400" size={22} />
+            Log an activity
+          </h1>
+          <p className="mt-1 text-sm text-zinc-400">
+            No password needed — just choose your name and fill in today&apos;s record.
+          </p>
+        </div>
 
         {loading ? (
-          <p className="mt-8 text-zinc-500">Loading…</p>
+          <p className="mt-8 text-center text-zinc-400">Loading…</p>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+          <form onSubmit={handleSubmit} className="card-surface mt-8 space-y-5">
             <div>
-              <label className="block text-sm font-medium text-zinc-700">Your name</label>
-              <select
-                required
-                value={staffId}
-                onChange={(e) => setStaffId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
-              >
+              <label className="label-text">Your name</label>
+              <select required value={staffId} onChange={(e) => setStaffId(e.target.value)} className="field">
                 <option value="" disabled>
                   Choose your name
                 </option>
@@ -105,13 +113,8 @@ export default function StaffPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-700">Gym</label>
-              <select
-                required
-                value={gymId}
-                onChange={(e) => setGymId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
-              >
+              <label className="label-text">Gym</label>
+              <select required value={gymId} onChange={(e) => setGymId(e.target.value)} className="field">
                 <option value="" disabled>
                   Choose gym
                 </option>
@@ -124,12 +127,12 @@ export default function StaffPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-700">Activity</label>
+              <label className="label-text">Activity</label>
               <select
                 required
                 value={activityType}
                 onChange={(e) => setActivityType(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+                className="field"
               >
                 <option value="" disabled>
                   Choose activity
@@ -144,50 +147,51 @@ export default function StaffPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-zinc-700">Date</label>
+                <label className="label-text">Date</label>
                 <input
                   type="date"
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-zinc-700">How many sessions</label>
+                <label className="label-text">How many sessions</label>
                 <input
                   type="number"
                   min={1}
                   required
                   value={quantity}
                   onChange={(e) => setQuantity(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+                  className="field"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-700">Note (optional)</label>
+              <label className="label-text">Note (optional)</label>
               <input
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="e.g. client name, anything worth noting"
-                className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+                className="field"
               />
             </div>
 
             {message && (
-              <p className={message.type === "success" ? "text-sm text-emerald-600" : "text-sm text-red-600"}>
+              <p
+                className={`flex items-center gap-1.5 text-sm ${
+                  message.type === "success" ? "text-emerald-600" : "text-red-600"
+                }`}
+              >
+                {message.type === "success" ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
                 {message.text}
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 font-medium text-white transition hover:bg-emerald-700 disabled:opacity-50"
-            >
+            <button type="submit" disabled={submitting} className="btn-gold w-full">
               {submitting ? "Saving…" : "Save record"}
             </button>
           </form>

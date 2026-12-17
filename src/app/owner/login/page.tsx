@@ -52,7 +52,7 @@ export default function OwnerLoginPage() {
         </div>
 
         <div className="mt-6 text-center">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 shadow-lg shadow-amber-500/30">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-sm bg-gradient-to-br from-amber-300 to-amber-500 shadow-lg shadow-amber-500/30">
             <Lock size={22} className="text-zinc-950" strokeWidth={2.25} />
           </span>
           <h1 className="mt-3 text-2xl font-bold text-white">Owner / Admin sign in</h1>

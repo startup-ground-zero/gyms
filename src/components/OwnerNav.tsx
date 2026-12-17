@@ -27,7 +27,7 @@ export default function OwnerNav({ session, active }: { session: SessionPayload;
               <Link
                 key={tab.href}
                 href={tab.href}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm font-medium transition ${
                   isActive
                     ? "bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 shadow-md shadow-amber-500/20"
                     : "text-zinc-400 hover:bg-white/5 hover:text-white"

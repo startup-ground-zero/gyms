@@ -21,9 +21,9 @@ export default function Home() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
           <Link
             href="/staff"
-            className="group relative flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-10 shadow-2xl shadow-black/40 backdrop-blur-xl transition hover:-translate-y-1 hover:border-emerald-400/40 hover:bg-white/[0.07]"
+            className="group relative flex flex-col items-center gap-4 rounded-sm border border-white/10 bg-white/5 p-10 shadow-2xl shadow-black/40 backdrop-blur-xl transition hover:-translate-y-1 hover:border-emerald-400/40 hover:bg-white/[0.07]"
           >
-            <span className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 shadow-lg shadow-emerald-500/30">
+            <span className="flex h-16 w-16 items-center justify-center rounded-sm bg-gradient-to-br from-emerald-400 to-emerald-600 shadow-lg shadow-emerald-500/30">
               <Dumbbell size={28} className="text-white" strokeWidth={2.25} />
             </span>
             <span className="text-xl font-bold text-white">Staff</span>
@@ -35,9 +35,9 @@ export default function Home() {
 
           <Link
             href="/owner"
-            className="group relative flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-10 shadow-2xl shadow-black/40 backdrop-blur-xl transition hover:-translate-y-1 hover:border-amber-400/40 hover:bg-white/[0.07]"
+            className="group relative flex flex-col items-center gap-4 rounded-sm border border-white/10 bg-white/5 p-10 shadow-2xl shadow-black/40 backdrop-blur-xl transition hover:-translate-y-1 hover:border-amber-400/40 hover:bg-white/[0.07]"
           >
-            <span className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 shadow-lg shadow-amber-500/30">
+            <span className="flex h-16 w-16 items-center justify-center rounded-sm bg-gradient-to-br from-amber-300 to-amber-500 shadow-lg shadow-amber-500/30">
               <ShieldCheck size={28} className="text-zinc-950" strokeWidth={2.25} />
             </span>
             <span className="text-xl font-bold text-white">Owner / Admin</span>

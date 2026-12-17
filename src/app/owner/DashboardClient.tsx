@@ -124,7 +124,7 @@ export default function DashboardClient() {
       </div>
 
       <div className="card-surface flex flex-wrap items-center gap-3 !p-4">
-        <div className="flex overflow-hidden rounded-lg border border-zinc-300">
+        <div className="flex overflow-hidden rounded-sm border border-zinc-300">
           {PERIODS.map((p) => (
             <button
               key={p.value}
@@ -143,7 +143,7 @@ export default function DashboardClient() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => shiftPeriod(-1)}
-            className="rounded-lg border border-zinc-300 p-1.5 hover:bg-zinc-100"
+            className="rounded-sm border border-zinc-300 p-1.5 hover:bg-zinc-100"
             aria-label="Previous period"
           >
             <ChevronLeft size={16} />
@@ -151,14 +151,14 @@ export default function DashboardClient() {
           <span className="min-w-[200px] text-center text-sm font-medium text-zinc-700">{periodLabel || "…"}</span>
           <button
             onClick={() => shiftPeriod(1)}
-            className="rounded-lg border border-zinc-300 p-1.5 hover:bg-zinc-100"
+            className="rounded-sm border border-zinc-300 p-1.5 hover:bg-zinc-100"
             aria-label="Next period"
           >
             <ChevronRight size={16} />
           </button>
           <button
             onClick={() => setReferenceDate(new Date())}
-            className="rounded-lg border border-zinc-300 px-2.5 py-1.5 text-sm hover:bg-zinc-100"
+            className="rounded-sm border border-zinc-300 px-2.5 py-1.5 text-sm hover:bg-zinc-100"
           >
             Today
           </button>
@@ -178,7 +178,7 @@ export default function DashboardClient() {
         </select>
       </div>
 
-      {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="rounded-sm bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       {loading && !stats && <p className="text-zinc-500">Loading statistics…</p>}
 
       {stats && (
@@ -269,7 +269,7 @@ function StatCard({
   const colors = STAT_TONES[tone];
   return (
     <div className="card-surface flex items-start gap-4">
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${colors.icon}`}>
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-sm ${colors.icon}`}>
         <Icon size={20} />
       </span>
       <div>

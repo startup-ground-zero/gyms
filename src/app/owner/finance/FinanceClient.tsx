@@ -148,7 +148,7 @@ export default function FinanceClient() {
               type="button"
               key={t}
               onClick={() => setForm((f) => ({ ...f, type: t, category: "" }))}
-              className={`rounded-lg px-4 py-1.5 text-sm font-medium transition ${
+              className={`rounded-sm px-4 py-1.5 text-sm font-medium transition ${
                 form.type === t ? (t === "INCOME" ? "bg-emerald-600 text-white" : "bg-red-600 text-white") : "bg-zinc-100 text-zinc-600"
               }`}
             >
